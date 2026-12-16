@@ -2,6 +2,10 @@
 
 Release notes are split by version under [`docs/releases/`](docs/releases/). This file is the index only.
 
+## Unreleased
+
+- [1.6.0 draft](docs/releases/1.6.0.md) — Hosted setup, managed PostgreSQL and Community recovery.
+
 ## Releases
 
 **Active installer version:** [0.3.9](docs/releases/0.3.9.md). [0.4.0](docs/releases/0.4.0.md) is **paused**: the Agent Task and MOBA workflow slice is partially implemented; the full MOBA board and agents remain paused.

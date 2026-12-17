@@ -4,7 +4,8 @@ Release notes are split by version under [`docs/releases/`](docs/releases/). Thi
 
 ## Unreleased
 
-- [1.6.0 draft](docs/releases/1.6.0.md) — Hosted setup, managed PostgreSQL and Community recovery.
+- [1.6.2 draft](docs/releases/1.6.2.md) — Portable multi-arch QA builder + release packaging for hosted Community upgrades.
+- [1.6.1](docs/releases/1.6.1.md) / [1.6.0](docs/releases/1.6.0.md) — Hosted setup, managed PostgreSQL and Community recovery (prior candidates).
 
 ## Releases
 

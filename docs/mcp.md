@@ -4,19 +4,23 @@ Nogy can talk to AI apps such as **Cursor**, **Claude Desktop**, and **ChatGPT**
 
 You only need two things:
 
-1. A running Nogy (local Docker, or the public demo)
+1. The address of your Nogy instance (or the public demo)
 2. A **Personal Access Token** (PAT) from your Nogy account
 
 ---
 
 ## Quick start: which URL do I use?
 
-| Where you run Nogy | Open the product (UI) | Connect MCP here |
+MCP is part of your Nogy instance. Take the address you open Nogy at and add `/mcp`.
+
+| Where you use Nogy | Open the product (UI) | Connect MCP here |
 |--------------------|------------------------|------------------|
-| **On your machine** (this installer’s Docker Compose) | `http://localhost:3000` | `http://localhost:3100/mcp` |
+| **Your Nogy instance** | `https://nogy.example.com` | `https://nogy.example.com/mcp` |
 | **Public demo** (try without installing) | `https://demo.nogy.cloud` | `https://demo.nogy.cloud/mcp` |
 
-API for the local installer (if you need it): `http://localhost:4000`.
+To check an address, open it with `/health` added, for example `https://demo.nogy.cloud/mcp/health`. It should show `{"ok":true}`. If it does not, ask your Nogy administrator for the MCP address. Some instances use a separate host.
+
+Installed Nogy on your own computer? See [Nogy on your own computer](#nogy-on-your-own-computer).
 
 ### About the public demo
 
@@ -26,14 +30,14 @@ API for the local installer (if you need it): `http://localhost:4000`.
 - **Do not** put real projects, secrets, or anything you need to keep  
 - After a wipe you will need a new account / token on demo
 
-For anything serious, use **localhost** (or your own self-hosted instance).
+For anything serious, use your own Nogy instance.
 
 ---
 
 ## Step 1 — Create a token
 
-1. Open the UI (`http://localhost:3000` or `https://demo.nogy.cloud`).
-2. Sign in (or finish the local setup wizard first).
+1. Open your Nogy instance (or `https://demo.nogy.cloud`).
+2. Sign in.
 3. Go to **Manage Account → Personal Access Tokens**.
 4. Create a token and **copy it once** — treat it like a password.
 
@@ -44,19 +48,17 @@ Token values look like `ng_pat_…`.
 ## Step 2 — Connect Cursor (recommended)
 
 1. Open (or create) the file `~/.cursor/mcp.json` on your computer.
-2. Paste **one** of the blocks below.
-3. Replace the placeholder with your real token.
+2. Paste the block below.
+3. Replace the address with your own MCP address, and the placeholder with your real token.
 4. Restart Cursor.
 5. In Chat, try: “List tools from the nogy MCP server” or “Search Nogy for wiki pages about onboarding.”
-
-### Local (Docker on your machine)
 
 ```json
 {
   "mcpServers": {
     "nogy": {
       "transport": "streamable_http",
-      "url": "http://localhost:3100/mcp",
+      "url": "https://demo.nogy.cloud/mcp",
       "headers": {
         "Authorization": "Bearer <PASTE_YOUR_PAT>"
       }
@@ -65,23 +67,7 @@ Token values look like `ng_pat_…`.
 }
 ```
 
-### Public demo
-
-```json
-{
-  "mcpServers": {
-    "nogy-demo": {
-      "transport": "streamable_http",
-      "url": "https://demo.nogy.cloud/mcp",
-      "headers": {
-        "Authorization": "Bearer <PASTE_YOUR_DEMO_PAT>"
-      }
-    }
-  }
-}
-```
-
-Create the demo token on `https://demo.nogy.cloud` — not on localhost.
+This example uses the public demo. Create the token on the same instance you connect to. A demo token does not work on your own instance.
 
 ---
 
@@ -93,11 +79,7 @@ Some clients cannot send an `Authorization` header. For those, put the token in 
 https://demo.nogy.cloud/mcp?pat=<PASTE_YOUR_PAT>
 ```
 
-or, for local:
-
-```text
-http://localhost:3100/mcp?pat=<PASTE_YOUR_PAT>
-```
+Replace the address with your own MCP address.
 
 Prefer the header style (Cursor example above) when your client supports it. If both are present, the header wins.
 
@@ -120,7 +102,7 @@ The AI only sees what your token’s user is allowed to see.
 
 - Treat PATs like passwords; revoke tokens you no longer need  
 - Never paste real tokens into screenshots, GitHub issues, or docs  
-- Demo is public and reset daily — local or your own host for real work  
+- Demo is public and reset daily — use your own instance for real work  
 
 ---
 
@@ -128,7 +110,21 @@ The AI only sees what your token’s user is allowed to see.
 
 ![Personal Access Tokens and MCP in Cursor](assets/nogy-mcp.gif)
 
-*Create a PAT under **Manage Account → Personal Access Tokens**, then point Cursor at `http://localhost:3100/mcp` or `https://demo.nogy.cloud/mcp`.*
+*Create a PAT under **Manage Account → Personal Access Tokens**, then point Cursor at your instance’s MCP address, for example `https://demo.nogy.cloud/mcp`.*
+
+---
+
+## Nogy on your own computer
+
+If you installed Nogy with this repository’s Docker Compose, the services use separate ports. Use these addresses in the steps above.
+
+| Service | Address |
+|---------|---------|
+| UI | `http://localhost:3000` |
+| API | `http://localhost:4000` |
+| MCP | `http://localhost:3100/mcp` |
+
+These addresses only work on that computer. Web-based assistants such as ChatGPT cannot reach them.
 
 ---
 

@@ -30,8 +30,15 @@ services:
       APP_VERSION: 'latest'
       JWT_SECRET: ${JWT_SECRET:-}
       NOGY_STORAGE_ROOT: /data
-      CORS_ORIGIN: http://localhost:3000
-      FRONTEND_URL: http://localhost:3000
+      CORS_ORIGIN: ${FRONTEND_URL:-http://localhost:3000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      # Use a trusted HTTPS proxy on this network for the customer listener.
+      # Set FRONTEND_URL to the staff HTTPS origin and HELP_CENTRE_HOST to a bare hostname.
+      HELP_CENTRE_CUSTOM_DOMAIN_ENABLED: ${HELP_CENTRE_CUSTOM_DOMAIN_ENABLED:-true}
+      HELP_CENTRE_HOST: ${HELP_CENTRE_HOST:-}
+      PORTAL_PUBLIC_PORT: '4001'
+      PORTAL_UI_ORIGIN: http://nogy-ui:3000
+      PORTAL_MAIL_KEY_FILE: /data/config/portal-mail.key
       MCP_CORE_ROUTES_ENABLED: 'true'
       NOGY_MCP_WRITE_ENABLED: 'true'
       NOGY_MCP_ACTIVITY_WRITE_ENABLED: 'true'
@@ -52,7 +59,7 @@ services:
       WORKER_MODE: all
       DATABASE_URL: postgresql://nogy_u:${POSTGRES_PASSWORD}@nogy-postgres:5432/nogy_db
       APP_VERSION: 'latest'
-      FRONTEND_URL: http://localhost:3000
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
       WORKER_POLL_MS: '60000'
       HEARTBEAT_INTERVAL_MS: '15000'
       EMAIL_CONCURRENCY: '2'
@@ -68,7 +75,7 @@ services:
       - '3000:3000'
     environment:
       PORT: '3000'
-      REACT_APP_API_BASE_URL: http://localhost:4000
+      REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL:-http://localhost:4000}
       REACT_APP_APP_NAME: Nogy
       REACT_APP_VERSION: 'latest'
       REACT_APP_ENVIRONMENT: self-hosted

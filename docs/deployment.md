@@ -96,6 +96,17 @@ Two values are required in `.env`:
 
 Do not commit `.env` to version control.
 
+## Optional Help Centre domain
+
+Use matching Core and UI images that support custom Help Centre domains. The self-hosted Compose sample enables the option. An empty hostname leaves it inactive. You supply the HTTPS proxy, DNS and certificates.
+
+1. Set `FRONTEND_URL` and `REACT_APP_API_BASE_URL` to your staff HTTPS origin, for example `https://staff.example.com`. Set `HELP_CENTRE_CUSTOM_DOMAIN_ENABLED=true` and `HELP_CENTRE_HOST=portal.example.com`. Use one bare customer hostname per installation.
+2. Point the customer name to your proxy. Connect the proxy to the Compose network. Route only that exact HTTPS host to `nogy-core:4001`. Keep port 4001 private. On the staff site, send `/help` and its descendants to the same listener, `/api` to Core on 4000 and staff UI traffic to the UI on 3000.
+3. For each route to 4001, overwrite `Host` with the requested hostname and `X-Nogy-Edge-Name` with the TLS server name. Strip Authorization and untrusted forwarding headers. Forward only the customer cookies. For the custom host use `__Host-nogy-help` and `__Host-nogy-help-return`. For staff-site Help Centre paths use `__Secure-nogy-help` and `__Secure-nogy-help-return`.
+4. Recreate the services with the new environment. In **Global settings → Help Centre → Custom domain**, save the matching hostname. Verify the root, `/docs` and `/support`. Customers sign in separately on this site.
+
+Clear the setting to restore the staff site's `/help` address. To disable the option entirely, set `HELP_CENTRE_CUSTOM_DOMAIN_ENABLED=false`, recreate Core and remove the customer site from the proxy. The saved name is retained. Local development keeps its existing gateway.
+
 ## Platform support
 
 | Environment | Evaluation support |

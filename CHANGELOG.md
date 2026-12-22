@@ -14,6 +14,7 @@ Release notes are split by version under [`docs/releases/`](docs/releases/). Thi
 
 | Version | Release notes |
 |---------|----------------|
+| [1.7.0](docs/releases/1.7.0.md) | Planned minor after 1.6.3: Help Centre, live Documentation, documentation and support portals, Customers & access, Service Desk queues and SLAs, readable workspace and activity addresses, staff MCP desk and Wiki tools, and create-with-attachments; stacked activity, comment, wiki, and organisation-owner fixes. No GIF. Sample compose stays on latest. |
 | [1.5.2](docs/releases/1.5.2.md) | Patch: hosted empty API base fix for matrix/pickers (**NGB-122**); forms default reporter/assignee + error message + wizard polish (**NGDEV-719**). No GIF. Sample compose stays on latest. |
 | [1.5.1](docs/releases/1.5.1.md) | Patch: `nogy-mention` + dual-read (**NGDEV-682-B2**); residual `nogira` cleanup CSS/storage/markup/worker=core/legal (**NGDEV-682-B4**); clear brand/asset/MCP renames (**NGDEV-525**). No GIF. Sample compose stays on latest. |
 | [1.5.0](docs/releases/1.5.0.md) | Minor rebrand cutover: **NOGY_*** env dual-read (**NG-793**), handbook `nogy_*` Ansible/Jenkins library, `nogy-testing` harness scrub (**NGDEV-525**). No GIF. Sample compose stays on latest. |

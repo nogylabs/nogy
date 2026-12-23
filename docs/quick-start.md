@@ -44,6 +44,28 @@ Nogy runtime images are on [Docker Hub — nogylabs](https://hub.docker.com/u/no
 
 First startup may take one to two minutes while the database initializes and migrations apply.
 
+## Video guides
+
+Follow along in your own installation or [try the public demo](https://demo.nogy.cloud/). The demo resets daily, so use sample data. If you’re starting with an empty installation, [create a workspace](#create-a-workspace) first.
+
+### Create an activity
+
+Select **Create**, choose a workspace and activity type, and enter a summary. Open the new activity to assign it to a teammate or change its status.
+
+[<img src="https://img.youtube.com/vi/jaK8tXxET5Q/hqdefault.jpg" width="600" alt="Create an activity in Nogy"><br>**▶ Watch how to create an activity on YouTube**](https://www.youtube.com/watch?v=jaK8tXxET5Q)
+
+### Use a Kanban board
+
+Open a card to review the activity, then drag it to the next column. The board uses the activity’s workflow to determine which moves are available.
+
+[<img src="https://img.youtube.com/vi/14W5-koqnfA/hqdefault.jpg" width="600" alt="Nogy Kanban boards"><br>**▶ Watch the Kanban board walkthrough on YouTube**](https://www.youtube.com/watch?v=14W5-koqnfA&list=PLXbg3zXxPHWs&index=2)
+
+### Create a workspace
+
+Open **Workspaces → Create Workspace**. Choose the workspace type that fits your team, give it a name and key, and decide who can see it.
+
+[<img src="https://img.youtube.com/vi/DCpy3eBmfqI/hqdefault.jpg" width="600" alt="Create a workspace in Nogy"><br>**▶ Watch how to create a workspace on YouTube**](https://www.youtube.com/watch?v=DCpy3eBmfqI&list=PLXbg3zXxPHWs&index=4)
+
 ## Ports
 
 | Service | URL |

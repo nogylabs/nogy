@@ -14,6 +14,8 @@
 
 The Community Edition is free to self-host with Docker Compose. The public demo resets daily, so use sample data.
 
+[<img src="https://img.youtube.com/vi/e4GDUwX4BxQ/hqdefault.jpg" width="600" alt="Nogy quick tour"><br>**▶ Watch the Nogy overview on YouTube**](https://www.youtube.com/watch?v=e4GDUwX4BxQ&list=PLXbg3zXxPHWs&index=5) · [More video guides](docs/quick-start.md#video-guides)
+
 ## Quick Links
 
 | I want to… | Start here |
@@ -38,6 +40,8 @@ Portfolio owners and managers can **manage teams and access directly from the po
 - **Child Workspaces** — Create a workspace or link an existing one you manage that has no parent.
 - **Access** — When adding or removing a member, choose whether to apply the same change to all direct child workspaces.
 
+[Video guide to creating a workspace](docs/quick-start.md#create-a-workspace)
+
 ![The portfolio plan combines team progress. A manager creates or links child workspaces, compares the PMO and development hierarchies and traces a feature back to its portfolio epic and initiative.](docs/assets/nogy-workspace-v2.gif)
 
 ---
@@ -45,6 +49,8 @@ Portfolio owners and managers can **manage teams and access directly from the po
 ## Kanban Boards
 
 Give each team a board that reflects how it works. Map workflow statuses to columns, choose colours and drag cards between the steps your workflow allows. Open a card to see its details without leaving the board.
+
+[Video guide to Kanban boards](docs/quick-start.md#use-a-kanban-board)
 
 ![Kanban, boards, columns, and workflow mapping](docs/assets/nogy-board-kanban.gif)
 
@@ -99,6 +105,8 @@ Agents can filter the queue and check first-response and resolution deadlines. T
 ## Activities & Workflow Management
 
 An **activity** is a unit of work, such as a task or a bug. Give each activity type its own fields and workflow. Open a full activity page to review comments, attachments and status changes, or update the same activity from a board.
+
+[Video guide to creating an activity](docs/quick-start.md#create-an-activity)
 
 ![Activities, workflow, detail, and contextual panels](docs/assets/nogy-activity.gif)
 

@@ -20,8 +20,8 @@
 | `nogy-plan-dependency-editing.gif` | `docs/releases/0.3.0.md` (series index) + `docs/releases/0.3.3.md` — Plan Board dependency editing |
 | `nogy-mcp.gif` | README — MCP |
 | `nogy-challenge.gif` | README — Challenge game |
-| `nogy-catalogue.gif` | README — Products, Services & Catalogue; My Work (shared GIF per operator); `docs/releases/0.11.0.md` |
-| `nogy-my-work-universal-kanban.gif.gif` | `docs/releases/0.10.0.md` — My Work Universal Kanban (filename as stored) |
+| `nogy-catalogue.gif` | [README](../../README.md#products-services--catalogue) and [0.11.0](../releases/0.11.0.md) — Products, Services & Catalogue |
+| `nogy-my-work-universal-kanban.gif.gif` | [README](../../README.md#my-work) and [0.10.0](../releases/0.10.0.md) — My Work Universal Kanban (filename as stored) |
 | `nogy-forms.gif` | README + `docs/releases/0.5.0.md` — Enabling Forms |
 | `nogy-version.gif` | `docs/releases/0.6.0.md` — Application version |
 | `nogy-time-tracking.gif` | README + `docs/time-tracking.md` + `docs/releases/0.13.0.md` — Time tracking & My Time |

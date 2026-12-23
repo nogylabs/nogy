@@ -2,12 +2,6 @@
 
 Release notes are split by version under [`docs/releases/`](docs/releases/). This file is the index only.
 
-## Unreleased
-
-- [1.6.3 draft](docs/releases/1.6.3.md) — Managed SES email for hosted tenants + same-version tenant maintenance (**NGDEV-813** / **NGDEV-811**).
-- [1.6.2 draft](docs/releases/1.6.2.md) — Portable multi-arch QA builder + release packaging for hosted Community upgrades.
-- [1.6.1](docs/releases/1.6.1.md) / [1.6.0](docs/releases/1.6.0.md) — Hosted setup, managed PostgreSQL and Community recovery (prior candidates).
-
 ## Releases
 
 **Active installer version:** [0.3.9](docs/releases/0.3.9.md). [0.4.0](docs/releases/0.4.0.md) is **paused**: the Agent Task and MOBA workflow slice is partially implemented; the full MOBA board and agents remain paused.
@@ -15,7 +9,11 @@ Release notes are split by version under [`docs/releases/`](docs/releases/). Thi
 | Version | Release notes |
 |---------|----------------|
 | [1.7.1](docs/releases/1.7.1.md) | Patch: Community License v1.0 for core, UI, worker and MCP; secure account links and MCP token check; invitation copy when email is off; MCP `createWorkspace` accepts Documentation and Service Desk; mobile drawer shows activity categories. No GIF. Sample compose stays on latest. |
-| [1.7.0](docs/releases/1.7.0.md) | Minor after 1.6.3: Help Centre, live Documentation, documentation and support portals, Customers & access, Service Desk queues and SLAs, readable workspace and activity addresses, staff MCP desk and Wiki tools, and create-with-attachments; stacked activity, comment, wiki, and organisation-owner fixes. No GIF. Sample compose stays on latest. |
+| [1.7.0](docs/releases/1.7.0.md) | Minor after 1.6.3: Help Centre, live Documentation, documentation and support portals, Customers & access, Service Desk queues and SLAs, readable workspace and activity addresses, staff MCP desk and Wiki tools, and create-with-attachments; stacked activity, comment, wiki, and organisation-owner fixes. Watch the [documentation](docs/releases/1.7.0.md#public-documentation) and [support portal](docs/releases/1.7.0.md#customer-support-portal) demos. Sample compose stays on latest. |
+| [1.6.3](docs/releases/1.6.3.md) | Managed email through Amazon SES and maintenance for hosted tenants without a version upgrade. |
+| [1.6.2](docs/releases/1.6.2.md) | Updated packaging for hosted Community upgrades on Linux AMD64 and ARM64. |
+| [1.6.1](docs/releases/1.6.1.md) | Added multi-architecture image records for hosted Community upgrade checks. |
+| [1.6.0](docs/releases/1.6.0.md) | Hosted setup with single-use codes, managed PostgreSQL, daily backups and tenant recovery. |
 | [1.5.2](docs/releases/1.5.2.md) | Patch: hosted empty API base fix for matrix/pickers (**NGB-122**); forms default reporter/assignee + error message + wizard polish (**NGDEV-719**). No GIF. Sample compose stays on latest. |
 | [1.5.1](docs/releases/1.5.1.md) | Patch: `nogy-mention` + dual-read (**NGDEV-682-B2**); residual `nogira` cleanup CSS/storage/markup/worker=core/legal (**NGDEV-682-B4**); clear brand/asset/MCP renames (**NGDEV-525**). No GIF. Sample compose stays on latest. |
 | [1.5.0](docs/releases/1.5.0.md) | Minor rebrand cutover: **NOGY_*** env dual-read (**NG-793**), handbook `nogy_*` Ansible/Jenkins library, `nogy-testing` harness scrub (**NGDEV-525**). No GIF. Sample compose stays on latest. |

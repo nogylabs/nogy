@@ -8,17 +8,206 @@
 [![Security policy](https://img.shields.io/badge/security-policy-146C5A)](SECURITY.md)
 [![Last commit](https://img.shields.io/github/last-commit/nogylabs/nogy)](https://github.com/nogylabs/nogy/commits/main/)
 
-Nogy is a self-hosted workspace for project boards, documentation and service requests. Your team and AI assistants can work together while you keep the data on your own servers.
+**Nogy is a self-hosted project management platform for teams and their AI assistants.** See how work across teams contributes to one [portfolio plan](#workspace-hierarchy--governance). Plan sprints on a board, publish guides from the wiki and handle customer requests through the [Help Centre](#help-centre).
 
 **[Install the prebuilt Community Edition →](#quick-start)** · [Try the live demo](https://demo.nogy.cloud/) · [Browse the source](#build-from-source)
 
-This repository contains the Docker Compose installer. It runs the API, web UI, background worker and MCP server alongside PostgreSQL. The Community Edition is free to self-host.
+The Community Edition is free to self-host with Docker Compose. The public demo resets daily, so use sample data.
+
+## Quick Links
+
+| I want to… | Start here |
+|---|---|
+| See progress across teams | [Workspace Hierarchy & Governance](#workspace-hierarchy--governance) |
+| Plan and track work | [Kanban](#kanban-boards) · [Scrum](#scrum-management) · [My Work](#my-work) · [Time tracking](#time-tracking--effort-estimation) |
+| Work with an AI assistant | [MCP server](#mcp-server) · [Connect a client](#connect-an-ai-assistant) |
+| Share knowledge | [Workspace wiki](#wiki--documentation) · [Whiteboards](#workspace-whiteboards) · [Public documentation](#public-documentation) |
+| Support customers | [Help Centre](#help-centre) · [Customer portal](#customer-support-portal) · [Queues and SLAs](#service-desk-queues-and-slas) |
+| Run Nogy | [Quick start](#quick-start) · [Deployment guide](docs/deployment.md) · [Upgrade](#upgrade) · [Release notes](CHANGELOG.md) |
+
+---
+
+## Workspace Hierarchy & Governance
+
+**Team progress rolls up automatically into the portfolio plan.** As teams update their own workspaces, the project management office (PMO) sees progress, blockers and deadlines across the portfolio without writing complex queries or customising reports.
+
+Each workspace has its own activity hierarchy and workflows. The PMO can organise work into **initiatives and epics**, while developers break **features** down into **stories and sub-tasks**. Link a feature to a portfolio epic and you can trace it back to the initiative it supports.
+
+Portfolio owners and managers can **manage teams and access directly from the portfolio** without involving an instance administrator.
+
+- **Child Workspaces** — Create a workspace or link an existing one you manage that has no parent.
+- **Access** — When adding or removing a member, choose whether to apply the same change to all direct child workspaces.
+
+![The portfolio plan combines team progress. A manager creates or links child workspaces, compares the PMO and development hierarchies and traces a feature back to its portfolio epic and initiative.](docs/assets/nogy-workspace-v2.gif)
+
+---
+
+## Kanban Boards
+
+Give each team a board that reflects how it works. Map workflow statuses to columns, choose colours and drag cards between the steps your workflow allows. Open a card to see its details without leaving the board.
+
+![Kanban, boards, columns, and workflow mapping](docs/assets/nogy-board-kanban.gif)
+
+---
+
+## MCP Server
+
+Connect ChatGPT, Cursor, Claude Desktop or another AI client through Nogy’s **Model Context Protocol (MCP) server**. Your assistant can search activities, read wiki pages and update work with your account’s permissions.
+
+> **Example prompt** — Which tasks are blocking this release? Link to each one and summarise the open questions.
+
+[Connect an AI assistant](#connect-an-ai-assistant) or explore the [Nogy skill](https://github.com/nogylabs/skills).
+
+![MCP — Personal Access Tokens and AI client connection](docs/assets/nogy-mcp.gif)
+
+---
+
+## Wiki & Documentation
+
+Write specifications, runbooks and guides in the workspace wiki. Organise pages in a tree, add tables and attachments, and use **macros** to show related activities or child pages. The **Page Context Sidebar** keeps links, comments and revision history beside the text.
+
+Keep working notes private and publish selected guides to the [Help Centre](#help-centre). See the [Wiki guide](docs/wiki.md) and [Wiki macros](docs/wiki-macros.md).
+
+![Wiki block editor, macros, and Page Context Sidebar](docs/assets/nogy-wiki-macros.gif)
+
+---
+
+## Help Centre
+
+Give customers one place to search guides and ask for help. The Help Centre opens at `/help` by default. Add your logo, choose a colour and [use your own domain](docs/deployment.md#optional-help-centre-domain).
+
+### Public documentation
+
+Publish a page directly from the wiki. Readers see the latest saved version of that page, while unpublished pages stay private. Make a documentation space public, open it to signed-in customers or restrict it to selected organisations.
+
+![A reader chooses Browse documentation in the Help Centre, opens a support article and switches from light to dark mode.](docs/assets/nogy-public-documentation.gif)
+
+### Customer support portal
+
+Customers choose **Get support**, sign in and select a request type. In **My requests**, they can check the status, attach files and reply to the team.
+
+![A customer signs in, chooses a service desk, opens a request form and reviews the conversation and My requests list.](docs/assets/nogy-support-portal.gif)
+
+### Service Desk queues and SLAs
+
+Agents can filter the queue and check first-response and resolution deadlines. They can reply to the customer or leave an internal note for a teammate. Managers can test [service-level agreement rules](docs/releases/1.7.0.md#added) against a sample request before applying them.
+
+[Try Nogy in the demo](https://demo.nogy.cloud/) · [Install it on your server](#quick-start)
+
+---
+
+## Activities & Workflow Management
+
+An **activity** is a unit of work, such as a task or a bug. Give each activity type its own fields and workflow. Open a full activity page to review comments, attachments and status changes, or update the same activity from a board.
+
+![Activities, workflow, detail, and contextual panels](docs/assets/nogy-activity.gif)
+
+---
+
+## Scrum Management
+
+Prioritise the backlog, estimate stories and start a sprint. The **Active Sprint** board shows work in progress. At review time, compare the team’s commitment with completed work and see what changed after the sprint began.
+
+Use the review checklist and retrospective to close the sprint. Track velocity and scope changes over time in activities or story points.
+
+![Scrum, backlog, sprint ceremonies, and delivery metrics](docs/assets/nogy-board-scrum.gif)
+
+---
+
+## My Work
+
+See your assignments across workspaces on one personal board. **Needs Attention**, **Ready to Start**, **Active Work**, **Waiting** and **Recently Completed** give you a starting point. Customise the columns and card fields to suit your day.
+
+![My Work shows assignments across workspaces and lets you customise the columns on your personal board.](docs/assets/nogy-my-work-universal-kanban.gif.gif)
+
+---
+
+## Time Tracking & Effort Estimation
+
+Estimate an activity, log time by hand or let Nogy suggest hours based on status changes and the working calendar. Review suggested time before it counts towards the total. **My Time** brings your worklogs together across workspaces.
+
+[Time tracking guide](docs/time-tracking.md) · [Time tracking release notes](docs/releases/0.13.0.md)
+
+![Time tracking — Log Time, Worklogs, Time & Estimate, and My Time](docs/assets/nogy-time-tracking.gif)
+
+---
+
+## Relationships & Traceability
+
+Use **Links** to show which activities block each other and connect them to wiki specifications, designs and whiteboards. **Impact** shows what a delay could affect, and the **Plan** timeline draws dependencies between activities.
+
+Insert an activity with `/activity` in the wiki or a whiteboard. Follow the reference back to the work from the page or board.
+
+![Activity Links — dependencies, knowledge, whiteboards, and plan lines](docs/assets/nogy-links.gif)
+
+---
+
+## Workspace Whiteboards
+
+Sketch a process or map an architecture together on an infinite canvas. Add sticky notes, images and shapes, then connect them with arrows. Changes save automatically. Star a board to find it under **Home → Favorites → Whiteboards**.
+
+![Workspace whiteboards — list, editor, and collaboration](docs/assets/nogy-whiteboards.gif)
+
+---
+
+## Enabling Forms
+
+Share a form at `/form/:code` to turn each submission into an activity. Public forms accept submissions from visitors who haven’t signed in. Sharing the form gives people a way to submit work while keeping workspace membership separate.
+
+![Enabling Forms — list, wizard, public page, and submitted request](docs/assets/nogy-forms.gif)
+
+---
+
+## Search & Workspace Management
+
+Start from **Home** to find workspaces and recent activities. Search across the workspaces you can access, share a filtered search by copying its URL, or select results in bulk and export them to CSV.
+
+![Home, search, workspaces, and operational overview](docs/assets/nogy-home.gif)
+
+---
+
+## Products, Services & Catalogue
+
+Keep products, services, components and versions in a shared catalogue. Link them to workspaces and select them when creating activities. Switch from the list to the relationship graph to see how a product depends on its components.
+
+![Products, Services, Components catalogue](docs/assets/nogy-catalogue.gif)
+
+---
+
+## Workspace Archive
+
+Archive activities, wiki pages and whiteboards to remove them from search and active boards. Open **Archive** in the workspace sidebar to browse by type, restore items in bulk or confirm permanent deletion.
+
+![Workspace Archive — browse, restore, and manage archived elements](docs/assets/nogy-archive.gif)
+
+---
+
+## Challenge game
+
+Run a live workshop using real workspace activities as missions. A presenter starts a session and shares a join link or token. Participants complete missions and follow the leaderboard.
+
+[Set up a live challenge](docs/event-challenges.md)
+
+![Challenges — admin sessions, join tokens, and live missions](docs/assets/nogy-challenge.gif)
+
+---
+
+## Editions (open core)
+
+| Edition | Price | What you get |
+|---------|-------|--------------|
+| **Community Edition** | Free to self-host | Project boards, wiki, whiteboards, time tracking, Help Centre, Service Desk and the MCP server. |
+| **Enterprise** | Commercial | LDAP, SAML/OIDC, advanced governance, high availability, marketplace capabilities and commercial support. |
+
+For commercial licensing, email [licensing@nogylabs.com](mailto:licensing@nogylabs.com). For managed hosting and Enterprise enquiries, visit [www.nogy.app](https://www.nogy.app).
+
+---
 
 ## Quick start
 
-Install [Docker](https://docs.docker.com/get-docker/) with Docker Compose v2 and Git.
+This repository installs the **Community Edition** on a single machine. Install [Docker](https://docs.docker.com/get-docker/) with Docker Compose v2 and Git. The [Compose file](docker-compose.yml) pulls four prebuilt Nogy images from [Docker Hub](https://hub.docker.com/u/nogylabs) using the `latest` tag and starts PostgreSQL alongside them.
 
-The [Compose file](docker-compose.yml) pulls the four prebuilt Nogy images from [Docker Hub](https://hub.docker.com/u/nogylabs) using the `latest` tag. No source build is required.
+**1. Download the installer**
 
 ```bash
 git clone https://github.com/nogylabs/nogy.git
@@ -26,256 +215,55 @@ cd nogy
 cp .env.example .env
 ```
 
-Set both values in `.env` before starting the services.
+**2. Set your credentials**
 
-- `POSTGRES_PASSWORD`, database password for user `nogy_u` / database `nogy_db` (core and worker share this login)
-- `JWT_SECRET`, long random string (session signing)
+Edit `.env` before starting the services.
 
-Download the images and start Nogy.
+- `POSTGRES_PASSWORD` sets the database password for `nogy_u` on `nogy_db`. Core and the worker share this login.
+- `JWT_SECRET` signs sessions. Use a separate, long random string.
+
+**3. Start Nogy**
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-Open [localhost:3000](http://localhost:3000) and create your first administrator account in the setup wizard.
+Open [localhost:3000](http://localhost:3000) and create your first administrator account in the setup wizard. The API listens on `http://localhost:4000`.
 
-The API listens on `http://localhost:4000` and the MCP endpoint is `http://localhost:3100/mcp`.
-
-See [docs/quick-start.md](docs/quick-start.md) for more detail.
+[Full installation guide](docs/quick-start.md) · [Supported platforms](#support-matrix-evaluation) · [Deployment guide](docs/deployment.md)
 
 ---
 
-## Build from source
+## Connect an AI assistant
 
-The installer needs no compilation. To change an individual component, follow its build instructions.
+Create a **Personal Access Token** under **Manage Account → Personal Access Tokens**. Connect your client to the MCP endpoint for the same instance.
 
-| Component | What it does |
-| --- | --- |
-| [Core](https://github.com/nogylabs/nogy-core#build-from-source) | Serves the API and manages permissions and workspace data. |
-| [UI](https://github.com/nogylabs/nogy-ui#build-from-source) | Builds the web app and customer help centre. |
-| [Worker](https://github.com/nogylabs/nogy-worker#build-from-source) | Processes notifications and sends email. |
-| [MCP server](https://github.com/nogylabs/nogy-mcp#build-from-source) | Connects AI assistants to the API. |
+| Instance | Open Nogy | MCP endpoint |
+|----------|-----------|--------------|
+| Local Docker | [localhost:3000](http://localhost:3000) | `http://localhost:3100/mcp` |
+| Public demo | [demo.nogy.cloud](https://demo.nogy.cloud/) | `https://demo.nogy.cloud/mcp` |
 
-The [Apache 2.0 license](LICENSE) covers this installer. See the [nogy Community License](https://github.com/nogylabs/nogy-core/blob/main/LICENSE.md) for the application source and official Community images.
-
----
-
-## Quick Links
-
-| Resource | Description |
-|----------|-------------|
-| [Quick Start](docs/quick-start.md) | Install Nogy in minutes |
-| [Deployment Guide](docs/deployment.md) | Upgrades, volumes, platform support |
-| [Wiki guide](docs/wiki.md) | Pages, block editor, slash commands, sidebar |
-| [Wiki macros](docs/wiki-macros.md) | toc, child pages, callouts, activity list |
-| [Time Tracking](docs/time-tracking.md) | Estimates, Log Time, Worklogs, My Time, Working Calendar |
-| [MCP Server](docs/mcp.md) | Connect Cursor, Claude Desktop and AI clients |
-| [Challenge Game](docs/event-challenges.md) | Interactive onboarding and training |
-| [Roadmap](docs/roadmap.md) | Product direction and upcoming capabilities |
-| [Release Notes](CHANGELOG.md) | Version history and releases |
-| [FAQ](docs/faq.md) | Common questions |
-| [Website](https://www.nogy.app) | Product, early access, and Enterprise |
-
----
-
-## Why Nogy Exists
-
-Organisations that depend on self-hosted operational tooling face a narrowing set of viable long-term options. As legacy ALM vendors shift focus away from data-center deployments, teams need an enterprise-grade alternative that preserves sovereignty without inheriting decades of operational complexity.
-
-Nogy addresses that gap with a distributed, container-ready architecture and a workspace-centric model built for modern governance, not a feature checklist aimed at replicating every legacy screen.
-
----
-
-## What Makes Nogy Different
-
-Unlike traditional ALM platforms, Nogy was designed from the beginning for workspace hierarchies, portfolio visibility, self-hosted deployments, and AI-assisted operational workflows.
-
-### Modern Self-Hosted Platform
-
-Distributed runtime, not a monolith: separate API, web UI, and notification worker containers in this installer, with room for more workers and app marketplace nodes as the platform grows. Docker Compose evaluation today; Kubernetes and private-cloud packaging on the roadmap.
-
-### Enterprise Flexibility Without Legacy Complexity
-
-Published activity workflows, parent and child workspaces, workspace schemes, public or private visibility, and role-based access (Guest, Member, Manager, Owner), structured for real organisational hierarchy without legacy ALM overhead.
-
-### Operational Simplicity at Scale
-
-Workspace permission matrix, instance and per-workspace notification policies, SMTP-backed email delivery, and workspace administration shaped by enterprise delivery experience across industries.
-
-### Unified Operational Workspace
-
-Kanban and Scrum boards, activities, workflows, workspace hierarchy, portfolio workspaces, full-text search, saved views, notifications, workspace wiki, workspace whiteboards, and cross-entity **Links** (dependencies, documentation traceability, plan lines) in one operational model. **Coming soon:** app marketplace integrations and additional background workers.
-
-### AI-Ready by Architecture
-
-Nogy already exposes an **MCP Server** for AI clients such as Cursor and Claude Desktop.
-Future releases will introduce AI-assisted planning, AI-powered documentation, self-hosted LLM integration, and agent-driven operational workflows while keeping data under your control.
-
----
-
-## Search & Workspace Management
-
-Home dashboard and instance-wide search with URL-persisted filters, bulk selection, CSV export, and structured workspace navigation, a unified operational entry point across teams.
-
-![Home, search, workspaces, and operational overview](docs/assets/nogy-home.gif)
-
----
-
-## Activities & Workflow Management
-
-Workspace activities with published workflows, custom fields, comments, attachments, and status transitions, with contextual panels on boards plus full detail views for consistent operational execution.
-
-![Activities, workflow, detail, and contextual panels](docs/assets/nogy-activity.gif)
-
----
-
-## Kanban Boards
-
-Kanban boards map published workflow statuses to configurable columns and colours, with drag-and-drop execution aligned to each workspace's delivery model.
-
-![Kanban, boards, columns, and workflow mapping](docs/assets/nogy-board-kanban.gif)
-
----
-
-## Scrum Management
-
-Run Scrum with a paginated backlog, planned/active/completed sprint lifecycle, Active Sprint Kanban, Start and Close Sprint flows, Sprint Review with per-assignee activity checklists, retrospectives, story points, and delivery metrics including commitment vs completed work, velocity, scope added after sprint start, and historical trends in activities or story points.
-
-![Scrum, backlog, sprint ceremonies, and delivery metrics](docs/assets/nogy-board-scrum.gif)
-
----
-
-## Workspace Hierarchy & Governance
-
-Parent and child workspaces with public or private visibility, Owner-led governance, and role-based access (Guest, Member, Manager), organisational hierarchy and isolation without fragmented tooling.
-
-![Workspace hierarchy and governance](docs/assets/nogy-workspace.gif)
-
----
-
-## Wiki & Documentation
-
-Build hierarchical wiki pages with a **block editor**, **macros** (toc, child-pages, callouts, activity and attachment lists), file and image attachments, and a **Page Context Sidebar** (links, attachments, comments, contents, history). Reparent pages via **Change parent** or tree drag-and-drop; navigation state persists per user. See the **[Wiki guide](docs/wiki.md)** and **[Wiki macros](docs/wiki-macros.md)**.
-
-![Wiki block editor, macros, and Page Context Sidebar](docs/assets/nogy-wiki-macros.gif)
-
----
-
-## Time Tracking & Effort Estimation
-
-Estimate expected effort, log work manually or from automatic status sessions, confirm pending time, and review personal work in **My Time**. Activity detail shows **Time & Estimate** (Total Spent, Estimated, Current activity / Sub-elements, Time to confirm). Configure the instance **Working Calendar** and workspace **Estimation Defaults**. See the **[Time Tracking guide](docs/time-tracking.md)** and [0.13.0 release notes](docs/releases/0.13.0.md).
-
-![Time tracking — Log Time, Worklogs, Time & Estimate, and My Time](docs/assets/nogy-time-tracking.gif)
-
----
-
-## Workspace Whiteboards
-
-Brainstorm, sketch architectures, map processes, and collaborate visually on an infinite canvas inside each workspace. Create sticky notes, text, shapes, connectors, and images; pan and zoom; connect shapes with arrows; edit together in real time with presence indicators; changes autosave to your instance. Star boards from the workspace list and open them from **Home → Favorites → Whiteboards**.
-
-![Workspace whiteboards — list, editor, and collaboration](docs/assets/nogy-whiteboards.gif)
-
----
-
-## Workspace Archive
-
-Soft-archive individual activities, wiki pages, and whiteboards inside a workspace without deleting the workspace itself. Open **Archive** from the workspace sidebar to browse archived elements by type, bulk restore items, or permanently delete them with typed confirmation. Archive from search, activity lists, boards, wiki, and whiteboard menus; archived content stays out of search and active boards. Users with **View Archive** permission can open archived items read-only; others see a restricted access message.
-
-![Workspace Archive — browse, restore, and manage archived elements](docs/assets/nogy-archive.gif)
-
----
-
-## Relationships & Traceability
-
-Link work items to each other and to wiki pages and whiteboards with system-defined relationship types — without a separate issue-link admin layer. On activity detail, use **Links** to add **Blocks**, **Relates To**, or **Duplicates** between activities; **Specification**, **Design**, or **Reference** to wiki pages; and **Reference** to whiteboards. See direct and transitive **Impact** from **Blocks** dependencies, automatic **Used by activities** and **Referenced by** sidebars on wiki and whiteboards, and **Blocks** dependency lines on the workspace **Plan** timeline. Insert activity references from wiki and whiteboard editors with `/activity`; archive and purge flows warn when inbound links exist.
-
-![Activity Links — dependencies, knowledge, whiteboards, and plan lines](docs/assets/nogy-links.gif)
-
----
-
-## MCP Server
-
-Connect AI apps (Cursor, Claude Desktop, ChatGPT, and other MCP clients) to Nogy so they can search work, open wiki pages, and update activities with your permissions.
-
-| Try this | Product UI | MCP URL |
-|----------|------------|---------|
-| Local Docker (this installer) | `http://localhost:3000` | `http://localhost:3100/mcp` |
-| Public demo (wiped daily — no real data) | `https://demo.nogy.cloud` | `https://demo.nogy.cloud/mcp` |
-
-Create a **Personal Access Token** in the UI (**Manage Account → Personal Access Tokens**), then point your client at the matching MCP URL. Step-by-step Cursor setup: [docs/mcp.md](docs/mcp.md).
-
-![MCP — Personal Access Tokens and AI client connection](docs/assets/nogy-mcp.gif)
-
----
-
-## Challenge game
-
-Run **live event challenges** to onboard teams in an interactive way: presenters create sessions with join tokens, open a player queue, and tie missions to workspace activities. Attendees join from the profile menu or a share link, complete missions in a HUD, and see results on the leaderboard — ideal for workshops, conferences, and guided “learn by doing” sessions.
-
-See **[docs/event-challenges.md](docs/event-challenges.md)** for a step-by-step **admin guide** (first-time presenters).
-
-![Challenges — admin sessions, join tokens, and live missions](docs/assets/nogy-challenge.gif)
-
----
-
-## Enabling Forms
-
-Publish a direct link, `/form/:code`, that creates a real Activity. The same page works for a signed-in visitor and, when the form is Public, for someone who is not signed in. Opening the link does not add them to the workspace.
-
-![Enabling Forms — list, wizard, public page, and submitted request](docs/assets/nogy-forms.gif)
-
----
-
-## Products, Services & Catalogue
-
-Organisation-shared **Products**, **Services**, **Components**, and product **Versions** live in one catalogue (`/home/products-services`). Browse list or relationship graph, attach entities to workspaces, manage editors and kind grants, seed a starter sample, and pick catalogue fields when creating activities — so delivery work stays tied to what you ship.
-
-![Products, Services, Components catalogue](docs/assets/nogy-catalogue.gif)
-
----
-
-## My Work
-
-Desktop **My Work** is a personal five-column Kanban across your discoverable workspaces — Needs Attention, Ready to Start, Active Work, Waiting, and Recently Completed — with Customize, workflow-valid drag-and-drop, and the same board chrome as workspace Kanban and Active Scrum.
-
-![My Work Universal Kanban](docs/assets/nogy-catalogue.gif)
+Follow the [MCP setup guide](docs/mcp.md) for client configuration. The shared demo resets daily. Use sample data and keep tokens private.
 
 ---
 
 ## How the services work together
 
-The web UI and MCP server connect to the Core API. Core and the background worker share PostgreSQL, so the worker can process notifications and email independently of web requests.
+The web UI and MCP server both use the Core API. Core checks permissions and stores workspace data in PostgreSQL. The background worker reads events from the same database to process notifications and send email.
 
-The compose file in this repository targets **single-node evaluation**: straightforward secrets, internal PostgreSQL, and automatic application schema migrations on core startup. Production-style topologies (Kubernetes, private cloud, HA, enterprise governance) are part of the product direction, see [docs/deployment.md](docs/deployment.md) and [docs/roadmap.md](docs/roadmap.md) for what is supported today versus planned.
-
----
-
-## Editions (open core)
-
-Nogy follows an **open-core** model: a free self-hosted Community Edition and a commercial Enterprise offering.
-
-| Edition | Price | What you get |
-|---------|-------|--------------|
-| **Community Edition** | **Free** (self-hosted) | Full core platform: workspaces, workflows, Kanban and Scrum boards, wiki, whiteboards, activity Links and traceability, notifications, search, export, and collaboration from the Community image set |
-| **Enterprise** | Commercial | LDAP, SAML/OIDC, advanced governance, enterprise licensing, high availability, marketplace capabilities, and commercial support — [licensing@nogylabs.com](mailto:licensing@nogylabs.com) |
-
-For managed hosting and Enterprise enquiries, visit [www.nogy.app](https://www.nogy.app).
+The included Compose setup targets **single-node evaluation**. See the [deployment guide](docs/deployment.md) for storage, networking and backups.
 
 ---
 
-## Documentation
+## Support matrix (evaluation)
 
-| Doc | Topic |
-|-----|--------|
-| [docs/quick-start.md](docs/quick-start.md) | First install |
-| [docs/time-tracking.md](docs/time-tracking.md) | Time & Estimate, Log Time, My Time, Working Calendar |
-| [docs/mcp.md](docs/mcp.md) | MCP server, PAT auth, Cursor setup |
-| [docs/event-challenges.md](docs/event-challenges.md) | Live event challenges — admin runbook |
-| [docs/deployment.md](docs/deployment.md) | Upgrade, volumes, platform support |
-| [docs/roadmap.md](docs/roadmap.md) | Product roadmap |
-| [CHANGELOG.md](CHANGELOG.md) | Release index → [docs/releases/](docs/releases/) |
-| [docs/faq.md](docs/faq.md) | Editions, installer vs source |
+| Environment | Support |
+|-------------|---------|
+| Linux **AMD64** | Supported (Docker Hub multi-arch) |
+| Linux **ARM64** | Supported |
+| macOS Apple Silicon | Supported for evaluation |
+| Windows | **WSL2** + Docker only |
 
 ---
 
@@ -294,14 +282,32 @@ See [docs/deployment.md](docs/deployment.md) for volumes, rollback, and PostgreS
 
 ---
 
-## Support matrix (evaluation)
+## Build from source
 
-| Environment | Support |
-|-------------|---------|
-| Linux **AMD64** | Supported (Docker Hub multi-arch) |
-| Linux **ARM64** | Supported |
-| macOS Apple Silicon | Supported for evaluation |
-| Windows | **WSL2** + Docker only |
+The installer needs no compilation. To change an individual component, follow its build instructions.
+
+| Component | What it does |
+| --- | --- |
+| [Core](https://github.com/nogylabs/nogy-core#build-from-source) | Serves the API and manages permissions and workspace data. |
+| [UI](https://github.com/nogylabs/nogy-ui#build-from-source) | Builds the web app and customer help centre. |
+| [Worker](https://github.com/nogylabs/nogy-worker#build-from-source) | Processes notifications and sends email. |
+| [MCP server](https://github.com/nogylabs/nogy-mcp#build-from-source) | Connects AI assistants to the API. |
+
+The [Apache 2.0 license](LICENSE) covers this installer. See the [nogy Community License](https://github.com/nogylabs/nogy-core/blob/main/LICENSE.md) for the application source and official Community images.
+
+---
+
+## Documentation
+
+| Resource | What you’ll find |
+|----------|------------------|
+| [Quick start](docs/quick-start.md) and [deployment](docs/deployment.md) | Installation, ports, storage and upgrades |
+| [Wiki](docs/wiki.md) and [macros](docs/wiki-macros.md) | Editing pages, adding content and linking work |
+| [Time tracking](docs/time-tracking.md) | Estimates, worklogs and the working calendar |
+| [MCP setup](docs/mcp.md) | Connecting AI clients with a personal access token |
+| [Challenge game](docs/event-challenges.md) | Running a live onboarding session |
+| [FAQ](docs/faq.md) and [roadmap](docs/roadmap.md) | Editions and product direction |
+| [Changelog](CHANGELOG.md) and [release notes](docs/releases/) | Changes and upgrade instructions by version |
 
 ---
 

@@ -33,7 +33,7 @@ Only with care. **Minor** image updates within PostgreSQL 14 may work with backu
 | Edition | Summary |
 |---------|---------|
 | **Community** | Self-hosted core platform from published images |
-| **Enterprise** | Additional capabilities, support, and deployment options — contact Nogy |
+| **Enterprise** | Additional capabilities, support, and deployment options — [licensing@nogylabs.com](mailto:licensing@nogylabs.com) |
 
 ## Where do I report security issues?
 

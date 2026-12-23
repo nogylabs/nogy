@@ -244,7 +244,7 @@ Nogy follows an **open-core** model: a free self-hosted Community Edition and a 
 | Edition | Price | What you get |
 |---------|-------|--------------|
 | **Community Edition** | **Free** (self-hosted) | Full core platform: workspaces, workflows, Kanban and Scrum boards, wiki, whiteboards, activity Links and traceability, notifications, search, export, and collaboration from the Community image set |
-| **Enterprise** | Commercial | LDAP, SAML/OIDC, advanced governance, enterprise licensing, high availability, marketplace capabilities, and commercial support — [contact Nogy](https://www.nogy.app) |
+| **Enterprise** | Commercial | LDAP, SAML/OIDC, advanced governance, enterprise licensing, high availability, marketplace capabilities, and commercial support — [licensing@nogylabs.com](mailto:licensing@nogylabs.com) |
 
 This repository is the **Community Edition installer** only. Application source publication will evolve on a separate roadmap. Request early access or a hosted demo at **[www.nogy.app](https://www.nogy.app)**.
 

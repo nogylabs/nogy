@@ -9,7 +9,8 @@
 | `nogy-activity.gif` | README — Activities |
 | `nogy-board-kanban.gif` | README — Kanban |
 | `nogy-board-scrum.gif` | README — Scrum |
-| `nogy-workspace.gif` | README — Workspace hierarchy |
+| `nogy-workspace-v2.gif` | [README](../../README.md#workspace-hierarchy--governance) — Portfolio progress, child workspaces and activity hierarchies |
+| `nogy-workspace.gif` | [0.1.3](../releases/0.1.3.md) and [0.1.12](../releases/0.1.12.md) — Workspace planning and portfolio rollup |
 | `nogy-wiki.gif` | README — Wiki (legacy) |
 | `nogy-wiki-macros.gif` | README — Wiki & Documentation; `docs/wiki.md` overview |
 | `wiki/*.png` | `docs/wiki.md`, `docs/wiki-macros.md` — see [`wiki/README.md`](wiki/README.md) |

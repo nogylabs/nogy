@@ -8,7 +8,7 @@
 [![Security policy](https://img.shields.io/badge/security-policy-146C5A)](SECURITY.md)
 [![Last commit](https://img.shields.io/github/last-commit/nogylabs/nogy)](https://github.com/nogylabs/nogy/commits/main/)
 
-**Nogy is a self-hosted project management platform for teams and their AI assistants.** Plan sprints on a board, turn wiki pages into customer guides and track support requests through the service desk. Customers can find answers and follow their requests in the [Help Centre](#help-centre).
+**Nogy is a self-hosted project management platform for teams and their AI assistants.** See how work across teams contributes to one [portfolio plan](#workspace-hierarchy--governance). Plan sprints on a board, publish guides from the wiki and handle customer requests through the [Help Centre](#help-centre).
 
 **[Install the prebuilt Community Edition →](#quick-start)** · [Try the live demo](https://demo.nogy.cloud/) · [Browse the source](#build-from-source)
 
@@ -18,11 +18,27 @@ The Community Edition is free to self-host with Docker Compose. The public demo 
 
 | I want to… | Start here |
 |---|---|
+| See progress across teams | [Workspace Hierarchy & Governance](#workspace-hierarchy--governance) |
 | Plan and track work | [Kanban](#kanban-boards) · [Scrum](#scrum-management) · [My Work](#my-work) · [Time tracking](#time-tracking--effort-estimation) |
 | Work with an AI assistant | [MCP server](#mcp-server) · [Connect a client](#connect-an-ai-assistant) |
 | Share knowledge | [Workspace wiki](#wiki--documentation) · [Whiteboards](#workspace-whiteboards) · [Public documentation](#public-documentation) |
 | Support customers | [Help Centre](#help-centre) · [Customer portal](#customer-support-portal) · [Queues and SLAs](#service-desk-queues-and-slas) |
 | Run Nogy | [Quick start](#quick-start) · [Deployment guide](docs/deployment.md) · [Upgrade](#upgrade) · [Release notes](CHANGELOG.md) |
+
+---
+
+## Workspace Hierarchy & Governance
+
+**Team progress rolls up automatically into the portfolio plan.** As teams update their own workspaces, the project management office (PMO) sees progress, blockers and deadlines across the portfolio without writing complex queries or customising reports.
+
+Each workspace has its own activity hierarchy and workflows. The PMO can organise work into **initiatives and epics**, while developers break **features** down into **stories and sub-tasks**. Link a feature to a portfolio epic and you can trace it back to the initiative it supports.
+
+Portfolio owners and managers can **manage teams and access directly from the portfolio** without involving an instance administrator.
+
+- **Child Workspaces** — Create a workspace or link an existing one you manage that has no parent.
+- **Access** — When adding or removing a member, choose whether to apply the same change to all direct child workspaces.
+
+![The portfolio plan combines team progress. A manager creates or links child workspaces, compares the PMO and development hierarchies and traces a feature back to its portfolio epic and initiative.](docs/assets/nogy-workspace-v2.gif)
 
 ---
 
@@ -139,14 +155,6 @@ Sketch a process or map an architecture together on an infinite canvas. Add stic
 Share a form at `/form/:code` to turn each submission into an activity. Public forms accept submissions from visitors who haven’t signed in. Sharing the form gives people a way to submit work while keeping workspace membership separate.
 
 ![Enabling Forms — list, wizard, public page, and submitted request](docs/assets/nogy-forms.gif)
-
----
-
-## Workspace Hierarchy & Governance
-
-Group related projects under a parent workspace or portfolio. Give each team its own workflows, visibility and notification policies. Assign **Owner**, **Manager**, **Member** and **Guest** roles to control access.
-
-![Workspace hierarchy and governance](docs/assets/nogy-workspace.gif)
 
 ---
 

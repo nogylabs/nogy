@@ -14,7 +14,7 @@
 
 The Community Edition is free to self-host with Docker Compose. The public demo resets daily, so use sample data.
 
-[<img src="https://img.youtube.com/vi/e4GDUwX4BxQ/hqdefault.jpg" width="600" alt="Nogy quick tour"><br>**▶ Watch the Nogy overview on YouTube**](https://www.youtube.com/watch?v=e4GDUwX4BxQ&list=PLXbg3zXxPHWs&index=5) · [More video guides](docs/quick-start.md#video-guides)
+[<img src="https://img.youtube.com/vi/e4GDUwX4BxQ/maxresdefault.jpg" width="400" alt="Nogy quick tour"><br>**▶ Watch the Nogy overview on YouTube**](https://www.youtube.com/watch?v=e4GDUwX4BxQ&list=PLXbg3zXxPHWs&index=5) · [More video guides](docs/quick-start.md#video-guides)
 
 ## Quick Links
 

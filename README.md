@@ -8,7 +8,7 @@
 [![Security policy](https://img.shields.io/badge/security-policy-146C5A)](SECURITY.md)
 [![Last commit](https://img.shields.io/github/last-commit/nogylabs/nogy)](https://github.com/nogylabs/nogy/commits/main/)
 
-Nogy is a self-hosted workspace for project boards, documentation and service requests. Your team and AI assistants can work together while you keep the data on your own servers.
+Nogy brings project boards, a team wiki and a service desk together on your own servers. Your team and AI assistants can work on the same projects, while customers use the [Help Centre](#help-centre) to find answers and track requests.
 
 **[Install the prebuilt Community Edition →](#quick-start)** · [Try the live demo](https://demo.nogy.cloud/) · [Browse the source](#build-from-source)
 
@@ -46,6 +46,28 @@ See [docs/quick-start.md](docs/quick-start.md) for more detail.
 
 ---
 
+## Help Centre
+
+Customers can search your guides and contact your team from one place. The Help Centre opens at `/help` by default. You can add your logo, choose a colour and [use your own domain](docs/deployment.md#optional-help-centre-domain).
+
+### Public documentation
+
+Publish a guide directly from your workspace wiki. Readers see the latest saved version of each published page, and unpublished pages stay private. You can make a documentation space public, open it to signed-in customers or restrict it to selected organisations.
+
+![A reader chooses Browse documentation in the Help Centre, opens a support article and switches from light to dark mode.](docs/assets/nogy-public-documentation.gif)
+
+### Customer support portal
+
+When a guide doesn't answer their question, customers can choose **Get support**, sign in and select a request type. In **My requests**, they can check the status, reply to the team and attach files to the conversation.
+
+![A customer signs in, chooses a service desk, opens a request form and reviews the conversation and My requests list.](docs/assets/nogy-support-portal.gif)
+
+### Service Desk queues and SLAs
+
+Agents can filter the queue and see how much time remains until the first response or resolution is due. They can reply to the customer or leave an internal note for a teammate. Managers can test [service-level agreement rules](docs/releases/1.7.0.md#added) against a sample request before applying them.
+
+---
+
 ## Build from source
 
 The installer needs no compilation. To change an individual component, follow its build instructions.
@@ -66,6 +88,7 @@ The [Apache 2.0 license](LICENSE) covers this installer. See the [nogy Community
 | Resource | Description |
 |----------|-------------|
 | [Quick Start](docs/quick-start.md) | Install Nogy in minutes |
+| [Help Centre](#help-centre) | [Public documentation](#public-documentation), [customer support portal](#customer-support-portal) and [Service Desk queues](#service-desk-queues-and-slas) |
 | [Deployment Guide](docs/deployment.md) | Upgrades, volumes, platform support |
 | [Wiki guide](docs/wiki.md) | Pages, block editor, slash commands, sidebar |
 | [Wiki macros](docs/wiki-macros.md) | toc, child pages, callouts, activity list |

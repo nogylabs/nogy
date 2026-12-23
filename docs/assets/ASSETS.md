@@ -3,8 +3,8 @@
 | File | Used in |
 |------|---------|
 | `nogy-banner.gif` | Root README banner |
-| `nogy-public-documentation.gif` | [1.7.0](../releases/1.7.0.md#public-documentation) — Browsing public documentation in the Help Centre |
-| `nogy-support-portal.gif` | [1.7.0](../releases/1.7.0.md#customer-support-portal) — Raising and tracking support requests |
+| `nogy-public-documentation.gif` | [README](../../README.md#public-documentation) and [1.7.0](../releases/1.7.0.md#public-documentation) — Browsing public documentation in the Help Centre |
+| `nogy-support-portal.gif` | [README](../../README.md#customer-support-portal) and [1.7.0](../releases/1.7.0.md#customer-support-portal) — Raising and tracking support requests |
 | `nogy-home.gif` | README — Search & Workspace Management |
 | `nogy-activity.gif` | README — Activities |
 | `nogy-board-kanban.gif` | README — Kanban |

@@ -24,17 +24,18 @@ Nogy runtime images are on [Docker Hub — nogylabs](https://hub.docker.com/u/no
 | [nogylabs/nogy-mcp](https://hub.docker.com/r/nogylabs/nogy-mcp) | Yes |
 | [nogylabs/nogy-apps](https://hub.docker.com/r/nogylabs/nogy-apps) | No (other topologies) |
 
-`docker compose pull` downloads the pinned tags from `docker-compose.yml`.
+`docker compose pull` downloads the images in [`docker-compose.yml`](../docker-compose.yml). The evaluation stack uses `latest` for all four Nogy services.
 
 ## Install
 
 1. Install Docker and Docker Compose v2.
-2. Clone this repository and enter the directory.
+2. Clone [the installer](https://github.com/nogylabs/nogy#quick-start) and enter the `nogy` directory.
 3. Copy `.env.example` to `.env`.
 4. Set `POSTGRES_PASSWORD` and `JWT_SECRET` in `.env` (Postgres user `nogy_u`, database `nogy_db`; core and worker share that login).
-5. Run:
+5. Download the prebuilt images and start the services.
 
    ```bash
+   docker compose pull
    docker compose up -d
    ```
 

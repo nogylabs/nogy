@@ -2,19 +2,19 @@
 
 ## Is this the full Nogy source code?
 
-No. This repository is the **public installer**: Docker Compose, documentation, and community/legal files. Application source will be published separately as part of the open-core roadmap.
+This repository contains the Docker Compose installer and documentation. See [Build from source](../README.md#build-from-source) for the API, UI, worker and MCP server repositories.
 
-## Why ship an installer before source?
+## How do I run Nogy without compiling it?
 
-Early adopters need a **simple, reproducible** way to self-host while the platform stabilises. Container images on [Docker Hub — nogylabs](https://hub.docker.com/u/nogylabs) plus this compose file prioritise install success over operational flexibility.
+Follow the [Quick start](../README.md#quick-start). Docker Compose downloads the prebuilt application images and starts them alongside PostgreSQL.
 
 ## Where are the Docker images?
 
-On [Docker Hub under the `nogy` organization](https://hub.docker.com/u/nogylabs). The evaluation installer pulls `nogy-core`, `nogy-ui`, `nogy-worker`, and `nogy-mcp` at the same semver tag. `nogy-apps` is published for other deployment layouts but is not part of the default compose file.
+The [NogyLabs organisation on Docker Hub](https://hub.docker.com/u/nogylabs) publishes `nogy-core`, `nogy-ui`, `nogy-worker` and `nogy-mcp`.
 
 ## Are all Nogy images the same version?
 
-Yes. For each install, `nogy-core`, `nogy-ui`, `nogy-worker`, and `nogy-mcp` must use the **identical** semver tag (for example `0.7.0`). Do not mix versions.
+The evaluation installer uses the floating `latest` tag for all four images. To reproduce a particular release, set the same published version on each Nogy image in your local Compose file.
 
 ## Do I need to run database migrations manually?
 
@@ -33,12 +33,8 @@ Only with care. **Minor** image updates within PostgreSQL 14 may work with backu
 | Edition | Summary |
 |---------|---------|
 | **Community** | Self-hosted core platform from published images |
-| **Enterprise** | Additional capabilities, support, and deployment options — contact Nogy |
+| **Enterprise** | Additional capabilities, support, and deployment options — [licensing@nogylabs.com](mailto:licensing@nogylabs.com) |
 
 ## Where do I report security issues?
 
 Email **security@nogylabs.com**. Do not file public GitHub issues for vulnerabilities. See [SECURITY.md](../SECURITY.md).
-
-## Can I use `latest` tags?
-
-The installer pins explicit semver tags (for example `0.1.5`) for reproducibility. Floating `latest` tags are not recommended for self-hosted installs.

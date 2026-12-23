@@ -1,16 +1,65 @@
-![Nogy banner](docs/assets/nogy-banner.gif)
+[![Nogy](docs/assets/nogy-banner.gif)](#quick-start)
 
 # Nogy
 
-*Community Edition — free, self-hosted operational platform for the AI-agent era*
+[![Install with Docker Compose](https://img.shields.io/badge/install-Docker_Compose-1672C4?logo=docker&logoColor=white)](#quick-start)
+[![Try the Nogy demo](https://img.shields.io/badge/demo-try_Nogy-14804A)](https://demo.nogy.cloud/)
+[![Installer license: Apache 2.0](https://img.shields.io/badge/installer-Apache_2.0-7058A3)](LICENSE)
+[![Security policy](https://img.shields.io/badge/security-policy-146C5A)](SECURITY.md)
+[![Last commit](https://img.shields.io/github/last-commit/nogylabs/nogy)](https://github.com/nogylabs/nogy/commits/main/)
 
-Nogy is a modern self-hosted operational platform designed for enterprises that require flexibility, sovereignty, and AI-ready workflows without the historical limitations of traditional project management systems.
+Nogy is a self-hosted workspace for project boards, documentation and service requests. Your team and AI assistants can work together while you keep the data on your own servers.
 
-Built from more than 12 years of enterprise delivery experience across multiple industries, Nogy combines modern architecture, simplified operational governance, and flexible workspace modelling into a platform designed for both human and AI-driven collaboration.
+**[Install the prebuilt Community Edition →](#quick-start)** · [Try the live demo](https://demo.nogy.cloud/) · [Browse the source](#build-from-source)
 
-**This repository installs the free Community Edition** on your own infrastructure. Advanced capabilities, commercial support, and enterprise deployment options are available separately.
+This repository contains the Docker Compose installer. It runs the API, web UI, background worker and MCP server alongside PostgreSQL. The Community Edition is free to self-host.
 
-**Your agents | Your servers | Your rules**
+## Quick start
+
+Install [Docker](https://docs.docker.com/get-docker/) with Docker Compose v2 and Git.
+
+The [Compose file](docker-compose.yml) pulls the four prebuilt Nogy images from [Docker Hub](https://hub.docker.com/u/nogylabs) using the `latest` tag. No source build is required.
+
+```bash
+git clone https://github.com/nogylabs/nogy.git
+cd nogy
+cp .env.example .env
+```
+
+Set both values in `.env` before starting the services.
+
+- `POSTGRES_PASSWORD`, database password for user `nogy_u` / database `nogy_db` (core and worker share this login)
+- `JWT_SECRET`, long random string (session signing)
+
+Download the images and start Nogy.
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Open [localhost:3000](http://localhost:3000) and create your first administrator account in the setup wizard.
+
+The API listens on `http://localhost:4000` and the MCP endpoint is `http://localhost:3100/mcp`.
+
+See [docs/quick-start.md](docs/quick-start.md) for more detail.
+
+---
+
+## Build from source
+
+The installer needs no compilation. To change an individual component, follow its build instructions.
+
+| Component | What it does |
+| --- | --- |
+| [Core](https://github.com/nogylabs/nogy-core#build-from-source) | Serves the API and manages permissions and workspace data. |
+| [UI](https://github.com/nogylabs/nogy-ui#build-from-source) | Builds the web app and customer help centre. |
+| [Worker](https://github.com/nogylabs/nogy-worker#build-from-source) | Processes notifications and sends email. |
+| [MCP server](https://github.com/nogylabs/nogy-mcp#build-from-source) | Connects AI assistants to the API. |
+
+The [Apache 2.0 license](LICENSE) covers this installer. See the [nogy Community License](https://github.com/nogylabs/nogy-core/blob/main/LICENSE.md) for the application source and official Community images.
+
+---
 
 ## Quick Links
 
@@ -35,8 +84,6 @@ Built from more than 12 years of enterprise delivery experience across multiple 
 Organisations that depend on self-hosted operational tooling face a narrowing set of viable long-term options. As legacy ALM vendors shift focus away from data-center deployments, teams need an enterprise-grade alternative that preserves sovereignty without inheriting decades of operational complexity.
 
 Nogy addresses that gap with a distributed, container-ready architecture and a workspace-centric model built for modern governance, not a feature checklist aimed at replicating every legacy screen.
-
-This repository is the **Community Edition installer**: a free, single-node Docker Compose path to run Nogy on your infrastructure in minutes, with full control over where data lives and how the platform evolves.
 
 ---
 
@@ -196,44 +243,11 @@ Desktop **My Work** is a personal five-column Kanban across your discoverable wo
 
 ---
 
-## Architecture Philosophy
+## How the services work together
 
-Nogy is a **distributed platform**, not a single monolithic service. Runtime roles split across bounded containers: API server (workflows and domain logic), web UI, and a background notification worker. Additional workers and app marketplace nodes are on the roadmap. All share a workspace-centric data model for activities, workflows, boards, and wiki. Community images ship as versioned containers on [Docker Hub](https://hub.docker.com/u/nogylabs); this installer pins one version across API, UI, and notification worker.
+The web UI and MCP server connect to the Core API. Core and the background worker share PostgreSQL, so the worker can process notifications and email independently of web requests.
 
 The compose file in this repository targets **single-node evaluation**: straightforward secrets, internal PostgreSQL, and automatic application schema migrations on core startup. Production-style topologies (Kubernetes, private cloud, HA, enterprise governance) are part of the product direction, see [docs/deployment.md](docs/deployment.md) and [docs/roadmap.md](docs/roadmap.md) for what is supported today versus planned.
-
----
-
-## Quick start
-
-Install the **free Community Edition** with Docker Compose.
-
-**Prerequisites:** [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2.
-
-**Community Edition images** are published on [Docker Hub, nogylabs](https://hub.docker.com/u/nogylabs) (`nogylabs/nogy-core`, `nogylabs/nogy-ui`, `nogylabs/nogy-worker`, `nogylabs/nogy-mcp`). This installer pins a single version on those images (see `docker-compose.yml`).
-
-```bash
-git clone https://github.com/nogylabs/nogy.git
-cd nogy
-cp .env.example .env
-```
-
-Edit `.env` and set:
-
-- `POSTGRES_PASSWORD`, database password for user `nogy_u` / database `nogy_db` (core and worker share this login)
-- `JWT_SECRET`, long random string (session signing)
-
-Then start Nogy:
-
-```bash
-docker compose up -d
-```
-
-Open **http://localhost:3000** and complete the **setup wizard** (create your first administrator).
-
-**Done.** API is on **http://localhost:4000**.
-
-See [docs/quick-start.md](docs/quick-start.md) for more detail.
 
 ---
 
@@ -244,9 +258,9 @@ Nogy follows an **open-core** model: a free self-hosted Community Edition and a 
 | Edition | Price | What you get |
 |---------|-------|--------------|
 | **Community Edition** | **Free** (self-hosted) | Full core platform: workspaces, workflows, Kanban and Scrum boards, wiki, whiteboards, activity Links and traceability, notifications, search, export, and collaboration from the Community image set |
-| **Enterprise** | Commercial | LDAP, SAML/OIDC, advanced governance, enterprise licensing, high availability, marketplace capabilities, and commercial support — [contact Nogy](https://www.nogy.app) |
+| **Enterprise** | Commercial | LDAP, SAML/OIDC, advanced governance, enterprise licensing, high availability, marketplace capabilities, and commercial support — [licensing@nogylabs.com](mailto:licensing@nogylabs.com) |
 
-This repository is the **Community Edition installer** only. Application source publication will evolve on a separate roadmap. Request early access or a hosted demo at **[www.nogy.app](https://www.nogy.app)**.
+For managed hosting and Enterprise enquiries, visit [www.nogy.app](https://www.nogy.app).
 
 ---
 
@@ -269,7 +283,7 @@ This repository is the **Community Edition installer** only. Application source 
 
 Application database migrations run **automatically** when the core container starts.
 
-To upgrade Nogy: edit the image tags in `docker-compose.yml` (all `nogy/*` services must use the **same version**), then:
+For a reproducible upgrade, replace `latest` in your local `docker-compose.yml` with the same published version for all four `nogylabs/nogy-*` images. Then pull and restart the services.
 
 ```bash
 docker compose pull

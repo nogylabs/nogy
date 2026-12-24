@@ -2,11 +2,18 @@
 
 # Nogy
 
-[![Install with Docker Compose](https://img.shields.io/badge/install-Docker_Compose-1672C4?logo=docker&logoColor=white)](#quick-start)
-[![Try the Nogy demo](https://img.shields.io/badge/demo-try_Nogy-14804A)](https://demo.nogy.cloud/)
-[![Installer license: Apache 2.0](https://img.shields.io/badge/installer-Apache_2.0-7058A3)](LICENSE)
-[![Security policy](https://img.shields.io/badge/security-policy-146C5A)](SECURITY.md)
-[![Last commit](https://img.shields.io/github/last-commit/nogylabs/nogy)](https://github.com/nogylabs/nogy/commits/main/)
+<p align="center">
+  <a href="#editions-open-core"><img src="https://img.shields.io/badge/Community-Free-14804A" alt="Free Community Edition"></a>
+  <a href="#editions-open-core"><img src="https://img.shields.io/badge/Self--hosted-Unlimited_users-14804A" alt="Unlimited users when self-hosted"></a><br>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Docker-Compose-1672C4?logo=docker&amp;logoColor=white" alt="Install with Docker Compose"></a>
+  <a href="docs/deployment.md#platform-support"><img src="https://img.shields.io/badge/Linux-AMD64_%C2%B7_ARM64-485769" alt="Linux on AMD64 and ARM64"></a><br>
+  <a href="https://www.nogy.app/#pricing"><img src="https://img.shields.io/badge/Cloud-Managed-1266A0" alt="Managed cloud hosting plans"></a>
+  <a href="#editions-open-core"><img src="https://img.shields.io/badge/Kubernetes-Nogy--hosted-326CE5?logo=kubernetes&amp;logoColor=white" alt="Kubernetes for Nogy-hosted deployments"></a><br>
+  <a href="https://demo.nogy.cloud/"><img src="https://img.shields.io/badge/Demo-Try_Nogy-14804A" alt="Try the Nogy demo"></a>
+  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Security-Policy-146C5A" alt="Security policy"></a><br>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Installer-Apache_2.0-7058A3" alt="Nogy installer license: Apache 2.0"></a>
+  <a href="https://github.com/nogylabs/nogy/commits/main/"><img src="https://img.shields.io/github/last-commit/nogylabs/nogy" alt="Last commit to nogylabs/nogy"></a>
+</p>
 
 **Nogy is a self-hosted project management platform for teams and their AI assistants.** See how work across teams contributes to one [portfolio plan](#workspace-hierarchy--governance). Plan sprints on a board, publish guides from the wiki and handle customer requests through the [Help Centre](#help-centre).
 
@@ -211,8 +218,10 @@ Run a live workshop using real workspace activities as missions. A presenter sta
 
 | Edition | Price | What you get |
 |---------|-------|--------------|
-| **Community Edition** | Free to self-host | Project boards, wiki, whiteboards, time tracking, Help Centre, Service Desk and the MCP server. |
+| **Community Edition** | Free to self-host with unlimited users | Project boards, wiki, whiteboards, time tracking, Help Centre, Service Desk and the MCP server. |
 | **Enterprise** | Commercial | LDAP, SAML/OIDC, advanced governance, high availability, marketplace capabilities and commercial support. |
+
+Self-host Community Edition on one machine with [Docker Compose](#quick-start). NogyLabs runs its [managed cloud service](https://www.nogy.app/#pricing) on Kubernetes. The public installer does not include Kubernetes manifests.
 
 For commercial licensing, email [licensing@nogylabs.com](mailto:licensing@nogylabs.com). For managed hosting and Enterprise enquiries, visit [www.nogy.app](https://www.nogy.app).
 

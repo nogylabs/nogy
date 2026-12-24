@@ -24,7 +24,7 @@ Nogy runtime images are on [Docker Hub — nogylabs](https://hub.docker.com/u/no
 | [nogylabs/nogy-mcp](https://hub.docker.com/r/nogylabs/nogy-mcp) | Yes |
 | [nogylabs/nogy-apps](https://hub.docker.com/r/nogylabs/nogy-apps) | No (other topologies) |
 
-`docker compose pull` downloads the images in [`docker-compose.yml`](../docker-compose.yml). The evaluation stack uses `latest` for all four Nogy services.
+`docker compose pull` downloads the images in [`docker-compose.yml`](../docker-compose.yml). The sample file uses `latest`. Choose a published version before pulling the images.
 
 ## Install
 
@@ -32,15 +32,16 @@ Nogy runtime images are on [Docker Hub — nogylabs](https://hub.docker.com/u/no
 2. Clone [the installer](https://github.com/nogylabs/nogy#quick-start) and enter the `nogy` directory.
 3. Copy `.env.example` to `.env`.
 4. Set `POSTGRES_PASSWORD` and `JWT_SECRET` in `.env` (Postgres user `nogy_u`, database `nogy_db`; core and worker share that login).
-5. Download the prebuilt images and start the services.
+5. In your local `docker-compose.yml`, replace `latest` with `1.7.0` for the four Nogy images, both `APP_VERSION` entries and `REACT_APP_VERSION`. Keep `postgres:14` unchanged.
+6. Download the prebuilt images and start the services.
 
    ```bash
    docker compose pull
    docker compose up -d
    ```
 
-6. Open **http://localhost:3000**.
-7. Complete the setup wizard to create the first administrator account.
+7. Open **http://localhost:3000**.
+8. Complete the setup wizard to create the first administrator account.
 
 First startup may take one to two minutes while the database initializes and migrations apply.
 

@@ -2,13 +2,17 @@
 
 # Nogy
 
+**[Self-host Nogy Community Edition for free →](#quick-start)** · Unlimited users on your own infrastructure.
+
 <p align="center">
   <a href="#editions-open-core"><img src="https://img.shields.io/badge/Community-Free-14804A" alt="Free Community Edition"></a>
   <a href="#editions-open-core"><img src="https://img.shields.io/badge/Self--hosted-Unlimited_users-14804A" alt="Unlimited users when self-hosted"></a><br>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Docker-Compose-1672C4?logo=docker&amp;logoColor=white" alt="Install with Docker Compose"></a>
   <a href="docs/deployment.md#platform-support"><img src="https://img.shields.io/badge/Linux-AMD64_%C2%B7_ARM64-485769" alt="Linux on AMD64 and ARM64"></a><br>
   <a href="https://www.nogy.app/#pricing"><img src="https://img.shields.io/badge/Cloud-Managed-1266A0" alt="Managed cloud hosting plans"></a>
-  <a href="#editions-open-core"><img src="https://img.shields.io/badge/Kubernetes-Nogy--hosted-326CE5?logo=kubernetes&amp;logoColor=white" alt="Kubernetes for Nogy-hosted deployments"></a><br>
+  <a href="#support-matrix-evaluation"><img src="https://img.shields.io/badge/Kubernetes-Tested-326CE5?logo=kubernetes&amp;logoColor=white" alt="Nogy tested on Kubernetes"></a><br>
+  <a href="https://github.com/nogylabs/nogy/tags"><img src="https://img.shields.io/github/v/tag/nogylabs/nogy?label=Git%20tag" alt="Latest Nogy Git tag"></a>
+  <a href="https://hub.docker.com/r/nogylabs/nogy-core"><img src="https://img.shields.io/docker/pulls/nogylabs/nogy-core?label=Core%20pulls&amp;logo=docker&amp;logoColor=white" alt="Docker Hub pulls for the Nogy Core image"></a><br>
   <a href="https://demo.nogy.cloud/"><img src="https://img.shields.io/badge/Demo-Try_Nogy-14804A" alt="Try the Nogy demo"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Security-Policy-146C5A" alt="Security policy"></a><br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Installer-Apache_2.0-7058A3" alt="Nogy installer license: Apache 2.0"></a>
@@ -19,7 +23,7 @@
 
 **[Install the prebuilt Community Edition →](#quick-start)** · [Try the live demo](https://demo.nogy.cloud/) · [Browse the source](#build-from-source)
 
-The Community Edition is free to self-host with Docker Compose. The public demo resets daily, so use sample data.
+Run the prebuilt images with Docker Compose on a single machine. [See where Nogy has run](#support-matrix-evaluation), including AWS, Civo Kubernetes and Apple Silicon. The public demo resets daily, so use sample data.
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=e4GDUwX4BxQ&amp;list=PLXbg3zXxPHWs&amp;index=5">
@@ -229,7 +233,7 @@ For commercial licensing, email [licensing@nogylabs.com](mailto:licensing@nogyla
 
 ## Quick start
 
-This repository installs the **Community Edition** on a single machine. Install [Docker](https://docs.docker.com/get-docker/) with Docker Compose v2 and Git. The [Compose file](docker-compose.yml) pulls four prebuilt Nogy images from [Docker Hub](https://hub.docker.com/u/nogylabs) using the `latest` tag and starts PostgreSQL alongside them.
+This repository installs the **Community Edition** on a single machine. Install [Docker](https://docs.docker.com/get-docker/) with Docker Compose v2 and Git. The [Compose file](docker-compose.yml) starts four prebuilt Nogy services from [Docker Hub](https://hub.docker.com/u/nogylabs) alongside PostgreSQL.
 
 **1. Download the installer**
 
@@ -246,7 +250,11 @@ Edit `.env` before starting the services.
 - `POSTGRES_PASSWORD` sets the database password for `nogy_u` on `nogy_db`. Core and the worker share this login.
 - `JWT_SECRET` signs sessions. Use a separate, long random string.
 
-**3. Start Nogy**
+**3. Choose a published version**
+
+In your local `docker-compose.yml`, replace `latest` with `1.7.0` for all four Nogy images and the `APP_VERSION` and `REACT_APP_VERSION` values. Leave `postgres:14` unchanged. The [1.7.0 images](docs/quick-start.md#docker-images) are available for both AMD64 and ARM64.
+
+**4. Start Nogy**
 
 ```bash
 docker compose pull
@@ -286,8 +294,18 @@ The included Compose setup targets **single-node evaluation**. See the [deployme
 |-------------|---------|
 | Linux **AMD64** | Supported (Docker Hub multi-arch) |
 | Linux **ARM64** | Supported |
-| macOS Apple Silicon | Supported for evaluation |
+| macOS Apple Silicon | Docker Desktop on M1 and M3 |
 | Windows | **WSL2** + Docker only |
+
+### Where Nogy has run
+
+| Environment | Deployment used by NogyLabs |
+|---|---|
+| AWS (AMD64) | Docker Compose and Kubernetes |
+| Civo | Kubernetes |
+| Apple Silicon (M1 and M3) | Local Docker Compose |
+
+The [public installer](#quick-start) uses Docker Compose. To run Nogy on Kubernetes, supply your own manifests or Helm chart.
 
 ---
 
@@ -295,7 +313,7 @@ The included Compose setup targets **single-node evaluation**. See the [deployme
 
 Application database migrations run **automatically** when the core container starts.
 
-For a reproducible upgrade, replace `latest` in your local `docker-compose.yml` with the same published version for all four `nogylabs/nogy-*` images. Then pull and restart the services.
+For a reproducible upgrade, set all four `nogylabs/nogy-*` image tags, `APP_VERSION` and `REACT_APP_VERSION` in your local `docker-compose.yml` to the same published version. Then pull and restart the services.
 
 ```bash
 docker compose pull

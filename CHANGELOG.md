@@ -8,7 +8,7 @@ Release notes are split by version under [`docs/releases/`](docs/releases/). Thi
 
 | Version | Release notes |
 |---------|----------------|
-| [1.7.1](docs/releases/1.7.1.md) | Patch: Community License v1.0 for core, UI, worker and MCP; secure account links and MCP token check; invitation copy when email is off; MCP `createWorkspace` accepts Documentation and Service Desk; mobile drawer shows activity categories. No GIF. Sample compose stays on latest. |
+| [1.7.1](docs/releases/1.7.1.md) | Patch: Community License v1.0 for core, UI, worker and MCP; secure account links and MCP token check; invitation copy when email is off; MCP `createWorkspace` accepts Documentation and Service Desk; mobile drawer shows activity categories; activity type icon catalogue; custom multiple-select fields keep clean option labels. No GIF. Sample compose stays on latest. |
 | [1.7.0](docs/releases/1.7.0.md) | Minor after 1.6.3: Help Centre, live Documentation, documentation and support portals, Customers & access, Service Desk queues and SLAs, readable workspace and activity addresses, staff MCP desk and Wiki tools, and create-with-attachments; stacked activity, comment, wiki, and organisation-owner fixes. Watch the [documentation](docs/releases/1.7.0.md#public-documentation) and [support portal](docs/releases/1.7.0.md#customer-support-portal) demos. Sample compose stays on latest. |
 | [1.6.3](docs/releases/1.6.3.md) | Managed email through Amazon SES and maintenance for hosted tenants without a version upgrade. |
 | [1.6.2](docs/releases/1.6.2.md) | Updated packaging for hosted Community upgrades on Linux AMD64 and ARM64. |
